@@ -1,13 +1,34 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Geometría Espacial Interactiva V14.0 | Mate con Mauricio</title>
+<title>Geometría Espacial Interactiva V14.1 | Mate con Mauricio</title>
 <meta name="description" content="Laboratorio gratuito de geometría espacial interactiva en 3D. Explora sólidos geométricos, secciones planas, áreas y mediciones con Mate con Mauricio.">
 <meta name="author" content="Master Mauricio Brenes Catalán">
 <meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<script src="assets/js/language.js"></script>
+<style>
+.mate-contact{font-size:.9rem;line-height:1.5;text-align:center;margin-block: .75rem;overflow-wrap:anywhere}
+.mate-contact a[href]{display:inline-block;padding-block:.25rem;max-width:100%;color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.mate-contact a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<script>
+// Keep the contact usable even when the HTML is copied without the portal.
+function mateContact(code, selector) {
+ const labels={"es": ["Contacto y sugerencias", "Enviar correo a", "Idioma"], "en": ["Contact and feedback", "Email", "Language"], "pt": ["Contato e sugestões", "Enviar e-mail para", "Idioma"], "fr": ["Contact et suggestions", "Écrire à", "Langue"], "it": ["Contatti e suggerimenti", "Invia un’email a", "Lingua"], "de": ["Kontakt und Anregungen", "E-Mail senden an", "Sprache"], "ru": ["Контакты и предложения", "Написать по адресу", "Язык"], "zh": ["联系与建议", "发送邮件至", "语言"], "ja": ["お問い合わせ・ご意見", "メールの送信先", "言語"], "ko": ["문의 및 제안", "이메일 수신 주소", "언어"], "ar": ["للتواصل والاقتراحات", "إرسال بريد إلكتروني إلى", "اللغة"], "hi": ["संपर्क और सुझाव", "इस पते पर ईमेल भेजें", "भाषा"], "id": ["Kontak dan saran", "Kirim email ke", "Bahasa"], "tr": ["İletişim ve öneriler", "E-posta gönderilecek adres", "Dil"], "vi": ["Liên hệ và góp ý", "Gửi email đến", "Ngôn ngữ"], "pl": ["Kontakt i sugestie", "Wyślij e-mail na adres", "Język"]};
+ const [caption,action,language]=labels[code.split('-')[0]] || labels.es;
+ const link=document.getElementById('mateMail');
+ document.getElementById('mateCaption').textContent=caption;
+ link.setAttribute('aria-label',action+' '+link.textContent);
+ selector.setAttribute('aria-label',language);
+ window.MateLanguages?.portalLink(code.split('-')[0],document.getElementById('mateHome'));
+}
+</script>
 <link rel="canonical" href="https://mateconmauricio.github.io/geometria-espacial.html">
 
 <meta property="og:type" content="website">
@@ -22,15 +43,16 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Geometría Espacial Interactiva",
-  "softwareVersion": "14.0",
+  "softwareVersion": "14.1",
   "url": "https://mateconmauricio.github.io/geometria-espacial.html",
   "description": "Laboratorio educativo interactivo de geometría espacial en 3D.",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web",
   "isAccessibleForFree": true,
-  "inLanguage": "es",
+  "inLanguage": ["es-CR", "en", "pt-BR", "fr", "it", "de", "ru", "zh-Hans", "ja", "ko", "ar", "hi", "id", "tr", "vi", "pl"],
   "author": {
     "@type": "Person",
+    "honorificPrefix": "Master",
     "name": "Mauricio Brenes Catalán"
   },
   "isPartOf": {
@@ -448,6 +470,7 @@ canvas:active{cursor:grabbing}
 }
 .about-overlay.open{display:flex}
 .about-card{
+  max-height:90vh;overflow:auto;
   position:relative;
   width:min(440px,100%);
   background:#fff;
@@ -1011,7 +1034,7 @@ header h1{font-size:clamp(1.22rem,2.2vw,1.95rem)}
 @media(max-width:760px){.language-control{padding:3px 6px}.language-control select{max-width:135px}}
 
 
-/* V14.0 · soporte completo para árabe (RTL) */
+/* V14.1 · soporte completo para árabe (RTL) */
 html[dir="rtl"] body{
   direction:rtl;
   font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
@@ -1109,13 +1132,13 @@ html[dir="rtl"] .visual-color-picker{direction:ltr}
 }
 
 
-/* V14.0 · Arabic language consistency */
+/* V14.1 · Arabic language consistency */
 html[dir="rtl"] #rulesInfo p,html[dir="rtl"] #rulesInfo h3,html[dir="rtl"] #sectionInfo p,html[dir="rtl"] #teachingTip{direction:rtl;text-align:right}
 html[dir="rtl"] #rulesInfo .rule-table td:first-child,html[dir="rtl"] #rulesInfo .rule-table th:first-child{direction:ltr;text-align:center}
 html[dir="rtl"] #rulesInfo .rule-table td:last-child,html[dir="rtl"] #rulesInfo .rule-table th:last-child{direction:rtl;text-align:center}
 
 
-/* V14.0 · rotación automática */
+/* V14.1 · rotación automática */
 .auto-rotate-speed{
   min-width:94px;
   border:1px solid var(--border);
@@ -1153,7 +1176,7 @@ html[dir="rtl"] .calc .formula-line{direction:ltr;unicode-bidi:isolate} .recover
 <body>
 <header>
   <div>
-    <div class="mate-brand" dir="ltr" lang="es">Mate con Mauricio</div><h1>Geometría espacial interactiva · Versión 14.0</h1>
+    <div class="mate-brand" dir="ltr" lang="es">Mate con Mauricio</div><h1>Geometría espacial interactiva · Versión 14.1</h1>
     <div class="sub">Cono · Cilindro · Esfera · Prisma recto · Pirámide recta · Laboratorio geométrico</div>
   </div>
   <div class="view-controls" aria-label="Vistas rápidas">
@@ -1385,7 +1408,7 @@ html[dir="rtl"] .calc .formula-line{direction:ltr;unicode-bidi:isolate} .recover
     <div class="about-sub">Laboratorio educativo para explorar sólidos, poliedros, secciones, áreas, desarrollos planos, mediciones y relaciones geométricas.</div>
     <div class="about-author">
       <div><strong>Elaborado por:</strong></div>
-      <strong>Mauricio Brenes Catalán</strong>
+      <strong>Master Mauricio Brenes Catalán</strong>
       <div id="aboutDegree">Máster en Administración Educativa</div>
       <div class="about-origin">
         <svg class="cr-flag" viewBox="0 0 50 30" role="img" aria-label="Bandera de Costa Rica" id="crFlag">
@@ -1395,7 +1418,8 @@ html[dir="rtl"] .calc .formula-line{direction:ltr;unicode-bidi:isolate} .recover
       </div>
       <div>© 2026</div>
     </div>
-    <div class="about-version">Versión 14.0</div>
+    <div class="mate-contact"><span id="mateCaption">Contacto y sugerencias</span><br><a id="mateMail" dir="ltr" href="mailto:mateconmauricio@gmail.com" aria-describedby="mateCaption">mateconmauricio@gmail.com</a><br><a dir="ltr" lang="es" id="mateHome" hidden>Mate con Mauricio</a></div>
+    <div class="about-version">Versión 14.1</div>
   </div>
 </div>
 
@@ -1566,11 +1590,11 @@ function elementDescription(id){return I18N.DESC[state.lang]?.[id]??I18N.DESC.en
 function sectionName(id){return I18N.SECT[state.lang]?.[id]??I18N.SECT.en[id]??id}
 function areaName(id){return I18N.AREA[state.lang]?.[id]??I18N.AREA.en[id]??id}
 function localeForLang(){return LOCALE_MAP[state.lang]||'es-CR'}
-function detectInitialLanguage(){let saved=null;try{saved=localStorage.getItem('geoSpatialLangV13')}catch(e){}if(SUPPORTED_LANGS.includes(saved))return saved;const base=(navigator.language||'es').toLowerCase().split('-')[0];return SUPPORTED_LANGS.includes(base)?base:'es'}
+function detectInitialLanguage(){let saved=null;try{saved=localStorage.getItem('geoSpatialLangV13')}catch(e){}if(window.MateLanguages)return MateLanguages.resolveLab('geometria',saved);if(SUPPORTED_LANGS.includes(saved))return saved;const base=(navigator.language||'es').toLowerCase().split('-')[0];return SUPPORTED_LANGS.includes(base)?base:'es'}
 function setText(id,v){const n=el(id);if(n)n.textContent=v}
 function applyStaticLanguage(){
-  document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';document.title=`${ui('appTitle')} · 14.0 · Mate con Mauricio`;
-  document.querySelector('header h1').textContent=`${ui('appTitle')} · 14.0`; document.querySelector('header .sub').textContent=ui('subtitle');
+  document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';document.title=`${ui('appTitle')} · 14.1 · Mate con Mauricio`;
+  document.querySelector('header h1').textContent=`${ui('appTitle')} · 14.1`; document.querySelector('header .sub').textContent=ui('subtitle');
   setText('viewFront',ui('front'));setText('viewTop',ui('top'));setText('viewSide',ui('side'));setText('resetView',ui('view3d'));
   document.querySelectorAll('#solidTabs [data-solid]').forEach(b=>b.textContent=solidTitle(b.dataset.solid));
   const m={showAll:'showAll',hideAll:'hideAll',areaModeBtn:'areaMode',developAreaBtn:'develop',exploreBtn:'guided',measureBtn:'measure',anatomyBtn:'anatomy',presentationBtn:'presentation',rotateViewBtn:'rotate',panViewBtn:'pan',menuDrawerBtn:'menu',resetWindowsBtn:'resetWindows',generatorBtn:'generator',revolveBtn:'revolve',separateBtn:'separate',resetSolid:'resetSolid',explainMode:'explain',quizMode:'quiz',areaFormulaMode:'formula',areaStepsMode:'steps',directMode:'direct',stepMode:'stepMode',replayStep:'replay',aboutBtn:'about',formulaTitle:'dynamicCalc',formulaToggle:'showCalc',areaTitle:'areaCalc',areaToggle:'showAreaCalc',cutToggle:'showExplanation',generatorTitle:'revolutionSolid'};
@@ -1588,7 +1612,7 @@ function applyStaticLanguage(){
   const de=el('areaDecimal')?.closest('label');if(de)de.lastChild.textContent=' '+ui('decimal');
   const cd=el('cutDistanceWrap')?.querySelector('label span');if(cd)cd.textContent=ui('separationDistance');
   const hint=document.querySelector('.hud.hint');if(hint)hint.textContent=ui('hintBar');
-  setText('measureTitle',ui('measureTitle'));setText('aboutTitle',ui('appTitle'));document.querySelector('.about-sub').textContent=ui('aboutSub');document.querySelector('.about-author > div:first-child strong').textContent=ui('createdBy');setText('aboutOriginText',ui('createdIn'));document.querySelector('.about-version').textContent=`${ui('version')} 14.0`;
+  setText('measureTitle',ui('measureTitle'));setText('aboutTitle',ui('appTitle'));document.querySelector('.about-sub').textContent=ui('aboutSub');document.querySelector('.about-author > div:first-child strong').textContent=ui('createdBy');setText('aboutOriginText',ui('createdIn'));document.querySelector('.about-version').textContent=`${ui('version')} 14.1`;
   const degree=el('aboutDegree');if(degree)degree.textContent=ui('academicDegree');
   const crFlag=el('crFlag');if(crFlag)crFlag.setAttribute('aria-label',ui('costaRicaFlag'));
   languageSelect.setAttribute('aria-label',LANGUAGE_SELECTOR_LABELS[state.lang]||LANGUAGE_SELECTOR_LABELS.en);
@@ -1628,6 +1652,7 @@ function applyStaticLanguage(){
   autoRotateSpeed.value=state.autoRotateSpeed;
 
   languageSelect.value=state.lang;
+  mateContact(state.lang,languageSelect);
   if(recoveryStack){
     const labels={
       es:'Ventanas ocultas',en:'Hidden windows',pt:'Janelas ocultas',fr:'Fenêtres masquées',
@@ -2374,7 +2399,7 @@ function orderPointsInPlane(points,pd){
 }
 function getPolySectionPoints(){
   if(!isPolyhedron()||!state.sectionVisible)return [];
-  const pd=planeData(),g=polyhedronGeometry(),eps=1e-5,pts=[];
+  const pd=planeData(),g=polyhedronGeometry(),eps=sectionEps(dims().h,scaleSize()),pts=[];
   for(const [a,b] of g.edges){
     const sa=dot(pd.n,a)-pd.d,sb=dot(pd.n,b)-pd.d;
     if(Math.abs(sa)<eps)pts.push(a);
@@ -2384,10 +2409,10 @@ function getPolySectionPoints(){
       pts.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t});
     }
   }
-  return orderPointsInPlane(unique3D(pts),pd);
+  return orderPointsInPlane(unique3D(pts,eps),pd);
 }
 function pyramidSimilarityRatio(){
-  if(state.solid!=='pyramid'||Math.abs(state.beta-90)>1)return null;
+  if(state.solid!=='pyramid'||state.beta!==90)return null;
   const d=dims(),pd=planeData(),apexY=-d.h/2;
   const y=pd.d; // para β = 90°, n=(0,1,0)
   return Math.max(0,Math.min(1,(y-apexY)/d.h));
@@ -2769,48 +2794,140 @@ function polyPositionGeometry(){
   return {signed:state.offsetPct/100*travel,travel,support,reference:{x:0,y:0,z:0}};
 }
 
+// La proyección del sólido sobre la normal unitaria es un intervalo cerrado.
+// Se acota el redondeo de productos, sumas y trigonometría, no la resolución del control.
+const sectionEps=(...lengths)=>64*Number.EPSILON*Math.max(...lengths.map(Math.abs));
+function roundType(){
+  const {r,h}=dims(),cone=state.solid==='cone';
+  const {signed:s,n:{x:c,y:t}}=planeData(),eps=sectionEps(r,h,s);
+  const lo=cone?Math.min(0,h*t-r*c):-h*t/2-r*c,hi=cone?h*t+r*c:-lo;
+  if(s<lo-eps||s>hi+eps)return 'noIntersection';
+  if(cone&&Math.abs(s)<=eps){
+    if(Math.abs(h*t-r*c)<=eps)return 'degenerateGenerator';
+    return h*t<r*c?'degenerateLines':'degeneratePoint';
+  }
+  if(state.beta===90)return 'circle';
+  if(Math.abs(s-hi)<=eps||Math.abs(s-lo)<=eps)
+    return !cone&&state.beta===0?'polySegment':'polyPoint';
+  if(!cone)return state.beta===0?'rectangle':'ellipse';
+  if(Math.abs(h*t-r*c)<=eps)return 'parabola';
+  return h*t>r*c?'ellipse':'hyperbola';
+}
+// Un disco horizontal a altura u se corta si |s-u sen β| ≤ radio(u) cos β.
+// Las dos desigualdades son lineales. Los extremos que quedan en una tapa
+// con z distinto de cero producen cuerdas. El muestreo solo afecta el dibujo.
+function roundOutline(other=false){
+  const cone=state.solid==='cone',{r,h}=dims(),pd=planeData();
+  const c=pd.n.x,t=pd.n.y, s=other?-pd.signed:pd.signed;
+  const eps=sectionEps(r,h,s),kind=roundType();
+  if(kind==='noIntersection')return [];
+  const y=u=>cone?(other?-u:u)-h/2:u, radius=u=>cone?r*u/h:r;
+  if(kind==='degeneratePoint')return [{x:0,y:y(0),z:0}];
+  if(kind==='polyPoint'){
+    const side=Math.sign(s);
+    return [{x:side*r,y:cone?y(h):side*h/2,z:0}];
+  }
+  if(kind==='polySegment')return [-h/2,h/2].map(u=>({x:Math.sign(s)*r,y:u,z:0}));
+  if(kind==='circle'){
+    const R=radius(s);
+    return Array.from({length:160},(_,i)=>{
+      const a=i*Math.PI/80;
+      return {x:R*Math.cos(a),y:y(s),z:R*Math.sin(a)};
+    });
+  }
+  if(kind==='degenerateGenerator')return [{x:0,y:y(0),z:0},{x:other?r:-r,y:y(h),z:0}];
+  let left=cone?0:-h/2,right=cone?h:h/2;
+  for(const sign of [-1,1]){
+    const a=t+sign*c*(cone?r/h:0),b=s-sign*c*(cone?0:r);
+    // sign * (a*u-b) >= 0
+    if(Math.abs(a*h)<=eps){if(sign*b>eps)return [];continue}
+    if(sign*a>0)left=Math.max(left,b/a);else right=Math.min(right,b/a);
+  }
+  if(left>right+eps)return [];
+  const arc=[];
+  const count=state.beta===0||kind==='degenerateLines'?1:96;
+  for(let i=0;i<=count;i++){
+    const u=i===0?left:i===count?right:left+(right-left)*(1-Math.cos(Math.PI*i/count))/2;
+    const R=radius(u),x=(s-t*u)/c;
+    const rim=(i===0||i===count)&&Math.abs(Math.abs(x)-R)<=eps/c;
+    const z=rim?0:Math.sqrt(Math.max(0,(R-x)*(R+x)));
+    arc.push({x:other?-x:x,y:y(u),z});
+  }
+  return arc.concat(arc.slice().reverse().filter(p=>p.z>0).map(p=>({...p,z:-p.z})));
+}
+function capChords(){
+  const {r,h}=dims(),{n,signed:s}=planeData();
+  const caps=state.solid==='cone'?[h]:[-h/2,h/2];
+  return caps.filter(y=>Math.abs(s-y*n.y)<r*n.x-sectionEps(r,h)).length;
+}
+function canSplit(s){
+  if(['none','noIntersection','degeneratePoint','degenerateGenerator','polyPoint','polySegment','tangent'].includes(s))return false;
+  if(isPolyhedron()){
+    const pd=planeData(),ds=polyhedronGeometry().vertices.map(p=>dot(pd.n,p)-pd.d);
+    const eps=sectionEps(...ds,dims().h);
+    return Math.min(...ds)<-eps&&Math.max(...ds)>eps;
+  }
+  if(s!=='circle'||state.solid==='sphere')return true;
+  const {h}=dims();
+  return Math.abs(planeData().signed)<(state.solid==='cone'?h:h/2)-sectionEps(h);
+}
+const cutTerms={
+ es:['Superficie prolongada','Contorno finito','arco','segmento','arco elíptico'],
+ en:['Extended surface','Finite boundary','arc','segment','elliptic arc'],
+ pt:['Superfície prolongada','Contorno finito','arco','segmento','arco elíptico'],
+ fr:['Surface prolongée','Contour fini','arc','segment','arc elliptique'],
+ it:['Superficie prolungata','Contorno finito','arco','segmento','arco ellittico'],
+ de:['Verlängerte Fläche','Begrenzter Rand','Bogen','Strecke','Ellipsenbogen'],
+ ru:['Продолженная поверхность','Конечный контур','дуга','отрезок','дуга эллипса'],
+ zh:['延伸曲面','有限截面边界','弧','线段','椭圆弧'],
+ ja:['延長した曲面','有限の断面の輪郭','弧','線分','楕円弧'],
+ ko:['연장된 곡면','유한 단면의 경계','호','선분','타원호'],
+ ar:['السطح الممتد','حدود المقطع المحدود','قوس','قطعة مستقيمة','قوس إهليلجي'],
+ hi:['विस्तारित पृष्ठ','परिमित सीमा','चाप','रेखाखंड','दीर्घवृत्तीय चाप'],
+ id:['Permukaan yang diperpanjang','Batas penampang hingga','busur','ruas garis','busur elips'],
+ tr:['Uzatılmış yüzey','Sonlu kesitin sınırı','yay','doğru parçası','elips yayı'],
+ vi:['Mặt kéo dài','Biên hữu hạn','cung','đoạn thẳng','cung elip'],
+ pl:['Przedłużona powierzchnia','Brzeg skończonego przekroju','łuk','odcinek','łuk elipsy']
+};
+function cutDetail(id){
+  if(!['ellipse','hyperbola','parabola'].includes(id))return '';
+  const count=capChords();
+  if(!count)return '';
+  const [surface,finite,arc,segment,elliptic]=cutTerms[state.lang];
+  const part=id==='ellipse'?elliptic:arc;
+  return surface+' · '+sectionName(id)+'<br>'+finite+' · '+count+' × '+part+' + '+count+' × '+segment;
+}
+function cutNumber(n){
+  return Number(n.toPrecision(8)).toLocaleString(localeForLang(),{maximumSignificantDigits:8});
+}
+
+
 function classifySection(){
   if(!state.sectionVisible)return 'none';
-  if(state.solid==='cone'){
-    const a=alphaDeg(),b=state.beta,pos=conePositionGeometry(),eps=Math.max(.015,pos.travel*.012);
-    if(Math.abs(pos.signed)<=eps){
-      if(b<a-1.1)return 'degenerateLines';
-      if(Math.abs(a-b)<=1.1)return 'degenerateGenerator';
-      return 'degeneratePoint';
-    }
-    let baseType;
-    if(Math.abs(90-b)<.8)baseType='circle';
-    else if(Math.abs(a-b)<1.1)baseType='parabola';
-    else baseType=b>a?'ellipse':'hyperbola';
-    const intersects=baseType==='hyperbola'
-      ?Math.abs(pos.signed)<=pos.maxDouble+eps
-      :pos.signed>=pos.minUpper-eps&&pos.signed<=pos.maxUpper+eps;
-    return intersects?baseType:'noIntersection';
-  }
-  if(state.solid==='cylinder'){
-    const pos=cylinderPositionGeometry(),eps=Math.max(.015,pos.travel*.012);
-    if(Math.abs(pos.signed)>pos.support+eps)return 'noIntersection';
-    if(state.beta>88.8)return 'circle';
-    if(state.beta<1.2)return 'rectangle';
-    return 'ellipse';
-  }
+  if(state.solid==='cone'||state.solid==='cylinder')return roundType();
   if(state.solid==='sphere'){
-    if(state.sphereDistPct>=99.2)return 'tangent';
-    if(state.sphereDistPct<=1)return 'greatCircle';
-    return 'circle';
+    const pct=Math.abs(state.sphereDistPct);
+    if(pct>100)return 'noIntersection';
+    return pct===100?'tangent':pct===0?'greatCircle':'circle';
   }
   if(isPolyhedron()){
     const pts=getPolySectionPoints();
     if(pts.length===0)return 'noIntersection';
     if(pts.length===1)return 'polyPoint';
     if(pts.length===2)return 'polySegment';
-    if(state.beta>88.8)return 'parallelBase';
+    if(state.beta===90)return 'parallelBase';
     return `poly${pts.length}`;
   }
   return 'none';
 }
 
 function sectionDescription(id){
+  const detail=cutDetail(id);
+  if(detail)return detail;
+  if(id==='circle'&&(state.solid==='cone'||state.solid==='cylinder')){
+    const d=dims(),rho=state.solid==='cone'?planeData().signed*d.r/d.h:d.r;
+    return sectionName(id)+' · ρ ≈ '+cutNumber(rho)+' u';
+  }
   const common={
     es:{none:'No hay plano de corte activo.',noIntersection:'El plano no intersecta la parte visible del sólido.',circle:'La intersección produce un círculo.',ellipse:'La intersección produce una elipse.',parabola:'El plano es paralelo a una generatriz y produce una parábola.',hyperbola:'El plano atraviesa las dos napas del doble cono.',rectangle:'El plano paralelo al eje produce un rectángulo.',greatCircle:'El plano pasa por el centro y produce un círculo máximo.',tangent:'El plano es tangente y la sección se reduce a un punto.',polyPoint:'La sección se reduce a un punto.',polySegment:'La sección se reduce a un segmento.',parallelBase:'El plano es paralelo a la base.',oblique:'El plano es oblicuo.'},
     en:{none:'No cutting plane is active.',noIntersection:'The plane does not intersect the visible part of the solid.',circle:'The intersection produces a circle.',ellipse:'The intersection produces an ellipse.',parabola:'The plane is parallel to a generatrix and produces a parabola.',hyperbola:'The plane crosses both nappes of the double cone.',rectangle:'A plane parallel to the axis produces a rectangle.',greatCircle:'The plane passes through the center and produces a great circle.',tangent:'The plane is tangent and the section reduces to one point.',polyPoint:'The section reduces to one point.',polySegment:'The section reduces to a segment.',parallelBase:'The plane is parallel to the base.',oblique:'The plane is oblique.'},
@@ -3252,7 +3369,7 @@ function renderSections(){
     sectionControls.innerHTML=colorControl+`<div class="slider-row"><label><span>${sphereBetaLabel}</span><span id="betaVal">${state.beta.toFixed(1)}°</span></label><input id="betaSlider" type="range" min="0" max="90" step="1" value="${state.beta}"></div><div class="slider-row"><label><span>${distLabel}</span><span id="distVal">${state.sphereDistPct.toFixed(0)}% R</span></label><input id="distSlider" type="range" min="0" max="100" step="1" value="${state.sphereDistPct}"></div>`;
   }else{
     const refText=(state.solid==='cone'||state.solid==='pyramid')?vertexRef:centerRef;
-    sectionControls.innerHTML=colorControl+`<div class="slider-row"><label><span>${betaLabel}</span><span id="betaVal">${state.beta.toFixed(1)}°</span></label><input id="betaSlider" type="range" min="0" max="90" step="0.2" value="${state.beta}"></div><div class="slider-row"><label><span>${positionLabel}</span><span id="offsetVal">${state.offsetPct>=0?'+':''}${state.offsetPct.toFixed(0)}%</span></label><input id="offsetSlider" type="range" min="-110" max="110" step="1" value="${state.offsetPct}"><div class="small" style="margin-top:4px">${refText}. ${moveNote}</div></div>`;
+    sectionControls.innerHTML=colorControl+`<div class="slider-row"><label><span>${betaLabel}</span><span id="betaVal">${state.beta.toFixed(1)}°</span></label><input id="betaSlider" type="range" min="0" max="90" step="any" value="${state.beta}"></div><div class="slider-row"><label><span>${positionLabel}</span><span id="offsetVal">${state.offsetPct>=0?'+':''}${state.offsetPct.toFixed(0)}%</span></label><input id="offsetSlider" type="range" min="-110" max="110" step="1" value="${state.offsetPct}"><div class="small" style="margin-top:4px">${refText}. ${moveNote}</div></div>`;
   }
 
   const planeDot=sectionControls.querySelector('[data-plane-color-dot]');
@@ -3264,8 +3381,14 @@ function renderSections(){
     });
   }
 
+  sectionControls.querySelectorAll('.slider-row input').forEach(input=>{
+    input.closest('.slider-row').querySelector('label').htmlFor=input.id;
+  });
   el('betaSlider').addEventListener('input',e=>{
-    resetCut(false);state.beta=parseFloat(e.target.value);state.sectionVisible=true;updateAll();
+    resetCut(false);state.beta=parseFloat(e.target.value);
+    if(state.solid==='cone'&&Math.abs(state.beta-alphaDeg())<=.1)state.beta=alphaDeg();
+    e.target.value=state.beta;
+    state.sectionVisible=true;updateAll();
     if(state.sectionMode==='step')startStepSequence();else draw();
   });
   if(el('offsetSlider'))el('offsetSlider').addEventListener('input',e=>{
@@ -3281,6 +3404,14 @@ function renderSections(){
 function renderRules(){
   const pack=I18N.RULES[state.lang]||I18N.RULES.en;
   rulesInfo.innerHTML=pack[state.solid]||I18N.RULES.en[state.solid];
+  if(['cone','cylinder'].includes(state.solid)){
+    const [surface,finite,,segment,arc]=cutTerms[state.lang];
+    if(state.solid==='cylinder'){
+      const p=rulesInfo.querySelector('p');
+      if(p)p.textContent='β = 90° → '+sectionName('circle')+' · β = 0° → '+sectionName('rectangle')+' · 0° < β < 90° → '+surface+' · '+sectionName('ellipse');
+    }else rulesInfo.insertAdjacentHTML('afterbegin','<strong>'+surface+'</strong>');
+    rulesInfo.insertAdjacentHTML('beforeend','<p>'+finite+' · '+sectionName('ellipse')+' / '+arc+' + '+segment+' / '+sectionName('polyPoint')+' / '+sectionName('noIntersection')+'</p>');
+  }
 }
 function renderTeachingTip(){
   const tip=(I18N.TIPS[state.lang]||I18N.TIPS.en)[state.solid];
@@ -3295,12 +3426,16 @@ function activatePreset(id){
   if(state.solid==='cone'){
     const a=alphaDeg();
     if(id==='circle'){state.beta=90;state.offsetPct=55}
-    if(id==='ellipse'){state.beta=Math.min(82,a+18);state.offsetPct=32}
+    if(id==='ellipse'){
+      state.beta=Math.min((90+a)/2,a+18);
+      const b=rad(state.beta);
+      state.offsetPct=Math.min(32,Math.floor(90*(dims().h*Math.sin(b)-dims().r*Math.cos(b))/conePositionGeometry().travel));
+    }
     if(id==='parabola'){state.beta=a;state.offsetPct=28}
-    if(id==='hyperbola'){state.beta=Math.max(8,a-12);state.offsetPct=18}
+    if(id==='hyperbola'){state.beta=Math.min(a*.6,Math.max(8,a-12));state.offsetPct=18}
   }else if(state.solid==='cylinder'){
     if(id==='circle'){state.beta=90;state.offsetPct=0}
-    if(id==='ellipse'){state.beta=55;state.offsetPct=0}
+    if(id==='ellipse'){state.beta=Math.max(55,deg(Math.atan(2*dims().r/dims().h))+1);state.offsetPct=0}
     if(id==='rectangle'){state.beta=0;state.offsetPct=0}
   }else if(isPolyhedron()){
     if(id==='parallelBase'){state.beta=90;state.offsetPct=state.solid==='pyramid'?45:0}
@@ -3347,7 +3482,7 @@ function updateSectionUI(){
     b.classList.toggle('active',match);
   });
   sectionBadge.style.display=(state.areaMode||s==='none')?'none':'block';
-  if(s!=='none')sectionBadge.textContent=`${ui('section')}: ${sectionLabel(s)}`;
+  if(s!=='none')sectionBadge.textContent=cutDetail(s)?cutTerms[state.lang][0]+' · '+sectionName(s):`${ui('section')}: ${sectionLabel(s)}`;
 
   const isAr=state.lang==='ar';
   const visualLabel=ui('visual')+':';
@@ -3365,12 +3500,12 @@ function updateSectionUI(){
   const noCut=['hi','id','tr','vi','pl'].includes(state.lang)?ui('noCut'):({es:'Sin corte activo',en:'No active cut',pt:'Sem corte ativo',fr:'Aucune coupe active',it:'Nessun taglio attivo',de:'Kein aktiver Schnitt',ru:'Нет активного сечения',zh:'无活动截面',ja:'有効な断面なし',ko:'활성 단면 없음',ar:'لا يوجد قطع نشط'}[state.lang]||'No active cut');
   sectionInfo.innerHTML=`<h3 style="color:${s==='none'?C.dark:C.purple}">${s==='none'?noCut:sectionLabel(s)}</h3><p>${sectionDescription(s)}</p>${nappeNote}${simNote}${visualNote}`;
   cutDistanceWrap.style.display=s==='none'?'none':'block';
-  if(el('betaVal'))el('betaVal').textContent=`${state.beta.toFixed(1)}°`;
+  if(el('betaVal'))el('betaVal').textContent=state.solid==='cone'&&state.beta===alphaDeg()?'α ≈ '+cutNumber(state.beta)+'°':`${state.beta.toFixed(1)}°`;
   if(el('offsetVal')){
     const pd=planeData(),sign=state.offsetPct>0?'+':'';
-    const special=Math.abs(state.offsetPct)<.5
+    const special=state.offsetPct===0
       ?((state.solid==='cone'||state.solid==='pyramid')?(' · '+ui('throughVertex')):(state.solid==='cylinder'||state.solid==='prism')?(' · '+ui('throughAxis')):''):'';
-    el('offsetVal').textContent=`${sign}${state.offsetPct.toFixed(0)}%${special}${pd.signed!==undefined?` · ${Math.abs(pd.signed).toFixed(2)} u`:''}`;
+    el('offsetVal').textContent=`${sign}${state.offsetPct.toFixed(0)}%${special}${pd.signed!==undefined?` · ${cutNumber(Math.abs(pd.signed))} u`:''}`;
   }
   if(el('distVal'))el('distVal').textContent=`${state.sphereDistPct.toFixed(0)}% R`;
 }
@@ -3406,16 +3541,16 @@ function updateLiveUI(){
   if(state.solid==='cone'){
     const a=alphaDeg(),pd=planeData();
     const rel=s==='circle'?'β = 90°':s==='parabola'?'β = α':s==='ellipse'?'β > α':s==='hyperbola'?'β < α':s==='degenerateLines'?'β < α':s==='degenerateGenerator'?'β = α':s==='degeneratePoint'?'β > α':'—';
-    renderLiveWindow(ui('angularRelation'),`<div class="row"><span>α</span><span>${a.toFixed(2)}°</span></div><div class="row"><span>β</span><span>${state.sectionVisible?state.beta.toFixed(2)+'°':'—'}</span></div><div class="row"><span>${ui('position')} ⟂</span><span>${state.sectionVisible?(pd.signed>=0?'+':'')+pd.signed.toFixed(2)+' u':'—'}</span></div><div class="row"><span>${ui('relation')}</span><span class="accent">${rel}</span></div>`);
+    renderLiveWindow(ui('angularRelation'),`<div class="row"><span>α</span><span>${cutNumber(a)}°</span></div><div class="row"><span>β</span><span>${state.sectionVisible?cutNumber(state.beta)+'°':'—'}</span></div><div class="row"><span>${ui('position')} ⟂</span><span>${state.sectionVisible?(pd.signed>=0?'+':'')+cutNumber(pd.signed)+' u':'—'}</span></div><div class="row"><span>${ui('relation')}</span><span class="accent">${rel}</span></div>`);
   }else if(state.solid==='cylinder'){
     const pd=planeData();
-    renderLiveWindow(ui('cutPlane'),`<div class="row"><span>β</span><span>${state.sectionVisible?state.beta.toFixed(1)+'°':'—'}</span></div><div class="row"><span>${ui('position')} ⟂</span><span>${state.sectionVisible?(pd.signed>=0?'+':'')+pd.signed.toFixed(2)+' u':'—'}</span></div><div class="row"><span>${ui('section')}</span><span class="accent">${sectionLabel(s)}</span></div>`);
+    renderLiveWindow(ui('cutPlane'),`<div class="row"><span>β</span><span>${state.sectionVisible?state.beta.toFixed(1)+'°':'—'}</span></div><div class="row"><span>${ui('position')} ⟂</span><span>${state.sectionVisible?(pd.signed>=0?'+':'')+cutNumber(pd.signed)+' u':'—'}</span></div><div class="row"><span>${ui('section')}</span><span class="accent">${cutDetail(s)||sectionLabel(s)}</span></div>`);
   }else if(isPolyhedron()){
     const m=polygonMetrics(d),k=state.solid==='pyramid'&&s==='parallelBase'?pyramidSimilarityRatio():null;
-    renderLiveWindow(solidTitle(),`<div class="row"><span>${ui('base')}</span><span>${polygonName(m.n,true)}</span></div><div class="row"><span>n</span><span>${m.n}</span></div><div class="row"><span>${ui('fixedR')}</span><span>${m.R.toFixed(2)} u</span></div><div class="row"><span>β</span><span>${state.sectionVisible?state.beta.toFixed(1)+'°':'—'}</span></div><div class="row"><span>${ui('section')}</span><span class="accent">${sectionLabel(s)}</span></div>${k===null?'':`<div class="row"><span>k</span><span>${k.toFixed(2)}</span></div>`}`);
+    renderLiveWindow(solidTitle(),`<div class="row"><span>${ui('base')}</span><span>${polygonName(m.n,true)}</span></div><div class="row"><span>n</span><span>${m.n}</span></div><div class="row"><span>${ui('fixedR')}</span><span>${m.R.toFixed(2)} u</span></div><div class="row"><span>β</span><span>${state.sectionVisible?state.beta.toFixed(1)+'°':'—'}</span></div><div class="row"><span>${ui('section')}</span><span class="accent">${cutDetail(s)||sectionLabel(s)}</span></div>${k===null?'':`<div class="row"><span>k</span><span>${k.toFixed(2)}</span></div>`}`);
   }else{
     const dist=d.r*state.sphereDistPct/100,rho=Math.sqrt(Math.max(0,d.r*d.r-dist*dist));
-    renderLiveWindow(ui('sphericalSection'),`<div class="row"><span>d</span><span>${dist.toFixed(2)} u</span></div><div class="row"><span>ρ</span><span>${rho.toFixed(2)} u</span></div><div class="row"><span>${ui('section')}</span><span class="accent">${sectionLabel(s)}</span></div>`);
+    renderLiveWindow(ui('sphericalSection'),`<div class="row"><span>d</span><span>${dist.toFixed(2)} u</span></div><div class="row"><span>ρ</span><span>${cutNumber(rho)} u</span></div><div class="row"><span>${ui('section')}</span><span class="accent">${cutDetail(s)||sectionLabel(s)}</span></div>`);
   }
 }
 function updateFormula(){
@@ -3435,7 +3570,7 @@ function updateFormula(){
     value=`R=${m.R.toFixed(2)} u · ℓ=${l.toFixed(2)} u → g=${g.toFixed(2)} u`;
   }else{
     const dist=d.r*state.sphereDistPct/100,rho=Math.sqrt(Math.max(0,d.r*d.r-dist*dist));
-    value=`ρ = √(R² − d²) = ${rho.toFixed(2)} u`;
+    value=`ρ = √(R² − d²) = ${cutNumber(rho)} u`;
   }
 
   formulaValue.textContent=value;
@@ -3462,8 +3597,8 @@ function updateGeneratorUI(){
   revolveBtn.classList.toggle('completed',state.revolutionStatus==='completed');
 }
 function updateCutUI(){
-  const s=classifySection(),unavailable=['none','noIntersection','degeneratePoint','degenerateGenerator','polyPoint','polySegment'];
-  const available=!state.areaMode&&state.sectionVisible&&!unavailable.includes(s);
+  const s=classifySection();
+  const available=!state.areaMode&&state.sectionVisible&&canSplit(s);
   separateBtn.style.display=available?'inline-block':'none';
   separateBtn.classList.toggle('separated',state.cutStatus==='separated');
   separateBtn.disabled=state.cutStatus==='separating'||state.cutStatus==='rejoining';
@@ -3570,7 +3705,7 @@ function toggleAreaDevelopment(){
 }
 
 function planeData(){
-  const b=rad(state.beta),n={x:Math.cos(b),y:Math.sin(b),z:0};
+  const b=rad(state.beta),n={x:state.beta===90?0:Math.cos(b),y:Math.sin(b),z:0};
   if(state.solid==='sphere')return {n,d:dims().r*state.sphereDistPct/100};
   const d0=dims();
   if(state.solid==='cone'){
@@ -4000,7 +4135,7 @@ function lerp3(a,b,t){
 }
 function clipPolygonHalfspace(poly,pd,side){
   // side = +1 conserva el semiespacio positivo; side = -1, el negativo.
-  const eps=1e-7,out=[];
+  const eps=sectionEps(scaleSize(),pd.d),out=[];
   if(!poly.length)return out;
   for(let i=0;i<poly.length;i++){
     const A=poly[i],B=poly[(i+1)%poly.length];
@@ -4043,7 +4178,7 @@ function closedCutPolygon(mesh){
   if(isPolyhedron())return getPolySectionPoints();
   if(state.solid==='sphere'){
     const R=dims().r,dist=R*state.sphereDistPct/100,pd=planeData();
-    if(s==='tangent')return [];
+    if(s==='tangent'||s==='noIntersection')return [];
     const rho=Math.sqrt(Math.max(0,R*R-dist*dist));
     const u={x:-pd.n.y,y:pd.n.x,z:0},v={x:0,y:0,z:1},center=mul(pd.n,dist),pts=[];
     for(let i=0;i<96;i++){
@@ -4052,15 +4187,8 @@ function closedCutPolygon(mesh){
     }
     return pts;
   }
-  if(state.solid==='cylinder'){
-    const pts=collectSectionPointsFromMesh(mesh);
-    return pts.length>=3?orderPointsInPlane(pts,planeData()):[];
-  }
-  if(state.solid==='cone'&&(s==='circle'||s==='ellipse')){
-    const pts=collectSectionPointsFromMesh(mesh);
-    return pts.length>=3?orderPointsInPlane(pts,planeData()):[];
-  }
-  return [];
+  if(!canSplit(s))return [];
+  return roundOutline();
 }
 function drawCutFaces(mesh){
   if(state.cutProgress<=.001||!state.sectionVisible)return;
@@ -4134,6 +4262,23 @@ function intersectTrianglePlane(tri,pd){
   return uniq.length>=2?[uniq[0],uniq[1]]:null;
 }
 function sectionSegments(mesh){
+  if(state.solid==='cone'||state.solid==='cylinder'){
+    const result=[],outline=roundOutline();
+    if(outline.length===1)return [[outline[0],outline[0]]];
+    for(let i=0;i<outline.length;i++){
+      if(i===1&&outline.length===2)break;
+      result.push([outline[i],outline[(i+1)%outline.length]]);
+    }
+    if(state.solid==='cone'&&roundType()==='hyperbola'){
+      // La segunda napa solo representa la superficie prolongada. No tiene tapa.
+      const pts=roundOutline(true),y=-1.5*dims().h;
+      for(let i=0;i<pts.length;i++){
+        const a=pts[i],b=pts[(i+1)%pts.length];
+        if(Math.abs(a.y-y)>sectionEps(y)||Math.abs(b.y-y)>sectionEps(y))result.push([a,b]);
+      }
+    }
+    return result;
+  }
   const pd=planeData(), segs=[];
   for(const t of mesh){const s=intersectTrianglePlane(t.pts,pd);if(s)segs.push(s)}
   return segs;
@@ -4184,7 +4329,7 @@ function drawConeDegenerateSection(s,color=sectionVisualColor()){
   const d=dims(), apex={x:0,y:-d.h/2,z:0}, a=rad(state.beta), k=d.r/d.h;
   if(s==='degeneratePoint'){drawPoint(apex,color,6);return}
   const tx=Math.tan(a), zz=Math.sqrt(Math.max(0,k*k-tx*tx));
-  const makePoint=(u,sgn)=>({x:tx*u,y:apex.y+u,z:sgn*zz*u});
+  const makePoint=(u,sgn)=>({x:-tx*u,y:apex.y+u,z:sgn*zz*u});
   if(s==='degenerateGenerator'){
     drawLine(makePoint(-d.h,1),makePoint(d.h,1),color,4);
     return;
@@ -4200,6 +4345,7 @@ function drawSection(mesh,color=null,width=4){
 
   const useColor=color||sectionVisualColor();
 
+  if(s==='polyPoint'&&!isPolyhedron()){drawPoint(roundOutline()[0],useColor,5);return}
   if(state.solid==='cone'&&['degenerateLines','degenerateGenerator','degeneratePoint'].includes(s)){
     drawConeDegenerateSection(s,useColor);
     return;
@@ -4488,7 +4634,7 @@ function updateRecoveryStack(){
 
   const showArea=state.areaMode&&state.areaInfoDismissed;
   const cutType=classifySection();
-  const showCut=!state.areaMode&&state.sectionVisible&&state.cutProgress>.01&&state.cutInfoDismissed&&!['none','noIntersection','degeneratePoint','degenerateGenerator','polyPoint','polySegment'].includes(cutType);
+  const showCut=!state.areaMode&&state.sectionVisible&&state.cutProgress>.01&&state.cutInfoDismissed&&canSplit(cutType);
   areaToggle.style.display=showArea?'inline-block':'none';cutToggle.style.display=showCut?'inline-block':'none';
   const visibleCount=[showLive,showFormula,showDev,showArea,showCut].filter(Boolean).length;
   recoveryStack.style.display=visibleCount?'flex':'none';
@@ -4901,7 +5047,7 @@ panViewBtn.onclick=activatePanView;
 menuDrawerBtn.onclick=()=>{mainPanel.classList.contains('drawer-open')?closeMainMenu(true):openMainMenu()};
 panelDrawerClose.onclick=()=>closeMainMenu(true);
 menuBackdrop.onclick=()=>closeMainMenu(true);
-languageSelect.addEventListener('change',()=>applyLanguage(languageSelect.value,true));
+languageSelect.addEventListener('change',()=>{window.MateLanguages?.selectLab('geometria',languageSelect.value);applyLanguage(languageSelect.value,true)});
 document.addEventListener('pointerdown',e=>{
   if(!colorPopover.classList.contains('open'))return;
   if(colorPopover.contains(e.target))return;
@@ -4918,6 +5064,13 @@ window.addEventListener('resize',()=>{
 resetWindowsBtn.onclick=resetFloatingWindows;
 anatomyBtn.onclick=()=>{state.anatomyMode=!state.anatomyMode;updateAnatomyUI()};
 anatomyClose.onclick=()=>{state.anatomyMode=false;updateAnatomyUI()};
+document.getElementById('aboutOverlay').addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const items=[...event.currentTarget.querySelectorAll('button,a[href]')].filter(node=>!node.hidden);
+  const first=items[0],last=items.at(-1);
+  if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus()}
+  else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus()}
+});
 aboutBtn.onclick=openAbout;
 aboutClose.onclick=closeAbout;
 aboutOverlay.addEventListener('click',e=>{if(e.target===aboutOverlay)closeAbout()});
