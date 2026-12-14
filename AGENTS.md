@@ -1,6 +1,6 @@
 # AGENTS.md — Mate con Mauricio
 
-**Estado:** versión 1.1 para aprobación final del propietario (13 de diciembre de 2026). Actualiza el modelo de acceso: gratuidad vigente con posibilidad de monetización futura. No incorporar al repositorio hasta su autorización expresa.
+**Estado:** versión 1.2 aprobada por el propietario el 13 de diciembre de 2026 (America/Costa_Rica). Actualiza el modelo de acceso: gratuidad vigente con posibilidad de monetización futura. No incorporar al repositorio hasta su autorización expresa.
 
 ## 1. Identidad, alcance y finalidad
 
@@ -136,3 +136,20 @@ Para cada cambio autorizado, ejecutar según su alcance:
 - Entregar un resumen en español con: commit/rama base, alcance, archivos modificados, cambios y razones, versión propuesta, pruebas ejecutadas con entrada/resultado esperado/obtenido, evidencia, fallos, pruebas omitidas y motivo, riesgos restantes y reversión. Distinguir claramente verificación real de análisis estático, simulación o recomendación. No declarar que todo funciona si no se ha probado.
 - Condición para recomendar la publicación: correcciones autorizadas comprobadas, regresiones relevantes superadas, funcionalidades y 16 idiomas conservados, riesgos pendientes explícitos y revisión matemática/pedagógica del propietario. Si existe un fallo de alto impacto no resuelto en el área intervenida, no recomendar publicar esa versión como definitiva. La decisión final es del propietario.
 - Las prioridades de la auditoría y las futuras versiones se gestionan por separado de estas reglas. El documento de recomendaciones no es autorización automática de cambios. Actualizar estas instrucciones solo con aprobación del propietario; conservar su propósito y evitar reglas obsoletas o duplicadas.
+
+## 9. Continuidad de versiones y preservación de mejoras
+
+Toda nueva versión de un laboratorio de Mate con Mauricio deberá desarrollarse a partir de su última versión estable, oficialmente aprobada por el propietario.
+
+Antes de iniciar cualquier modificación, se deberá:
+
+1. Identificar la última versión estable y su commit de referencia.
+2. Verificar que se conservan las correcciones matemáticas y funcionales previamente aprobadas.
+3. Mantener las funcionalidades, traducciones, configuraciones y recursos incorporados en las versiones anteriores.
+4. Respetar el sistema común de internacionalización del portal.
+5. Ejecutar pruebas de regresión antes de entregar una nueva versión.
+6. Documentar los cambios realizados y establecer un procedimiento de reversión.
+
+Queda prohibido utilizar una versión anterior como base de desarrollo, salvo autorización expresa y justificada del propietario.
+
+Los nuevos laboratorios deberán diseñarse desde su primera versión considerando la arquitectura internacional de Mate con Mauricio, su identidad institucional, el sistema común de idiomas y las disposiciones vigentes de AGENTS.md.
